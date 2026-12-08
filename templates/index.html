@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Disease Prediction System
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- Background particles -->
+
+    <div class="particles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- Main application -->
+
+    <main class="container">
+
+
+        <!-- Header -->
+
+        <section class="header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    AI
+                </div>
+
+                <div>
+
+                    <h1>
+                        AI Disease Prediction
+                    </h1>
+
+                    <p>
+                        Intelligent Symptom Analysis System
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                MODEL ONLINE
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Main card -->
+
+        <section class="prediction-card">
+
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span class="small-label">
+                        AI ANALYSIS
+                    </span>
+
+                    <h2>
+                        Select Your Symptoms
+                    </h2>
+
+                    <p>
+                        Select at least two symptoms
+                        to generate a prediction.
+                    </p>
+
+                </div>
+
+                <div class="brain-icon">
+                    🧠
+                </div>
+
+            </div>
+
+
+
+            <!-- Symptoms -->
+
+            <div class="symptoms-grid">
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="fever"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Fever
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="cough"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Cough
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="headache"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Headache
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="fatigue"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Fatigue
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="nausea"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Nausea
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="vomiting"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Vomiting
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="diarrhea"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Diarrhea
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="sore_throat"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Sore Throat
+                    </span>
+
+                </label>
+
+
+                <label class="symptom">
+
+                    <input
+                        type="checkbox"
+                        value="body_pain"
+                    >
+
+                    <span class="checkmark">
+                        ✓
+                    </span>
+
+                    <span>
+                        Body Pain
+                    </span>
+
+                </label>
+
+
+            </div>
+
+
+
+            <!-- Selected count -->
+
+            <div class="selection-info">
+
+                <span id="selectedCount">
+                    0 symptoms selected
+                </span>
+
+            </div>
+
+
+
+            <!-- Buttons -->
+
+            <div class="actions">
+
+                <button
+                    id="predictBtn"
+                    class="predict-btn"
+                >
+
+                    <span>
+                        🔍
+                    </span>
+
+                    PREDICT DISEASE
+
+                </button>
+
+
+                <button
+                    id="clearBtn"
+                    class="clear-btn"
+                >
+
+                    ↻ CLEAR
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Loading -->
+
+            <div
+                id="loading"
+                class="loading hidden"
+            >
+
+                <div class="loader"></div>
+
+                <span>
+                    AI model is analyzing symptoms...
+                </span>
+
+            </div>
+
+
+
+            <!-- Error -->
+
+            <div
+                id="error"
+                class="error hidden"
+            >
+            </div>
+
+
+
+            <!-- Result -->
+
+            <div
+                id="result"
+                class="result hidden"
+            >
+
+
+                <div class="result-header">
+
+                    <span class="small-label">
+                        PREDICTION RESULT
+                    </span>
+
+                    <span
+                        id="resultStatus"
+                        class="result-status"
+                    >
+                        ANALYZED
+                    </span>
+
+                </div>
+
+
+                <div class="prediction-result">
+
+                    <div>
+
+                        <p class="result-title">
+                            Predicted Disease
+                        </p>
+
+                        <h3 id="prediction">
+                            —
+                        </h3>
+
+                    </div>
+
+
+                    <div class="confidence">
+
+                        <p>
+                            Confidence
+                        </p>
+
+                        <strong id="confidence">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Probability bars -->
+
+                <div class="probabilities">
+
+                    <h4>
+                        Model Probabilities
+                    </h4>
+
+
+                    <div
+                        id="probabilityList"
+                    >
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <div>
+                Bernoulli Naive Bayes • Python • Flask
+            </div>
+
+            <div>
+                Educational Project
+            </div>
+
+        </footer>
+
+
+        <div class="disclaimer">
+
+            ⚠ This system is developed for educational
+            purposes only and is not a substitute for
+            professional medical advice.
+
+        </div>
+
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+
+</html>
